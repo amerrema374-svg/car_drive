@@ -9,8 +9,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta charset="utf-8">
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('__err');if(!d){d=document.createElement('pre');d.id='__err';d.style.cssText='position:fixed;z-index:2147483647;left:0;right:0;bottom:0;max-height:45%;overflow:auto;margin:0;padding:8px;background:#7a0000;color:#fff;font:12px/1.4 monospace;direction:ltr;text-align:left;white-space:pre-wrap';document.documentElement.appendChild(d)}d.textContent+=(e.message||'error')+' @line '+(e.lineno||'?')+'\n'}catch(x){}});</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>تصادم السيارات</title>
+  <title>تصادم السيارات v2</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <style>#lib-error{display:none;position:fixed;z-index:100000;inset:0;background:#101218;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 20px Cairo,Tahoma,sans-serif;direction:rtl}#lib-error div{max-width:560px}#lib-error small{display:block;font-size:15px;color:#bbb;margin-top:12px}</style>
@@ -2102,8 +2104,8 @@
     }
     /* ===== تسجيل حساب دائم بالبريد عبر Supabase Email OTP =====
        بعد إعداد المشروع، ضع Project URL و anon key أدناه. */
-    const SUPABASE_URL = ''; // ضع رابط مشروع Supabase
-    const SUPABASE_ANON_KEY = ''; // ضع anon/public key فقط، لا تضع Service Role Key
+    const SUPABASE_URL = 'https://aojgectjwnwlshkkwtfs.supabase.co'; // ضع رابط مشروع Supabase
+    const SUPABASE_ANON_KEY = 'sb_publishable_sCCWHJTaXxTEoAYLxj-YbA_To5hKP6P'; // ضع anon/public key فقط، لا تضع Service Role Key
     let sbClient = null, otpEmail = '';
     async function initSupabase() {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Error('حسابات الإيميل تحتاج إعداد Supabase أولاً.');
@@ -2131,7 +2133,7 @@
     const hesc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     function setProf(p) { prof = p; try { localStorage.setItem('crashProfile', JSON.stringify(p)) } catch (e) { } s_dev0() }
     const chip = () => `<div class='me'>${prof.pic ? `<img src='${hesc(prof.pic)}' referrerpolicy='no-referrer' onerror='this.remove()'>` : `<span class='av'>👤</span>`}<b>${hesc(prof.name)}</b><button class='bk' data-a='logout'>تغيير الحساب</button></div>`;
-    const s_login = m => scr('حساب دائم 📧', m || 'سجّل بإيميلك، رح نرسل رمز تحقق حقيقي', `<input id='accountEmail' type='email' autocomplete='email' placeholder='Gmail أو بريدك الإلكتروني' style='letter-spacing:0;text-transform:none;font-size:18px'><div class='intro-actions'><button class='intro-play' data-a='emailSend'>إرسال رمز التحقق</button><button class='intro-exit' data-a='guest'>دخول كضيف</button></div>`, ''); const ef=$('accountEmail'); if(ef){ef.focus();ef.onkeydown=e=>{if(e.key==='Enter')act('emailSend')}}; if(m) {const p=ov.querySelector('p');if(p)p.textContent=m}
+    const s_login = m => { scr('حساب دائم 📧', m || 'سجّل بإيميلك، رح نرسل رمز تحقق حقيقي', `<input id='accountEmail' type='email' autocomplete='email' placeholder='Gmail أو بريدك الإلكتروني' style='letter-spacing:0;text-transform:none;font-size:18px'><div class='intro-actions'><button class='intro-play' data-a='emailSend'>إرسال رمز التحقق</button><button class='intro-exit' data-a='guest'>دخول كضيف</button></div>`, ''); const ef=$('accountEmail'); if(ef){ef.focus();ef.onkeydown=e=>{if(e.key==='Enter')act('emailSend')}}; if(m) {const p=ov.querySelector('p');if(p)p.textContent=m} }
     const s_dev0 = () => prof ? scr('تصادم السيارات', 'أهلاً ' + hesc(prof.name) + '، اختر جهازك', chip() + `<div class='opts'>${opt('d_pc', 'pc', 'كمبيوتر')}${opt('d_ph', 'ph', 'هاتف')}</div><div class='opts'><button class='bk' data-a='garage'>الجراج 🔧</button><button class='bk' data-a='shop'>متجر التطوير 🪙</button><button class='bk' data-a='quests'>المهام اليومية 📅</button><button class='bk' data-a='stats'>إحصائياتي 🏆</button><button class='bk' data-a='help'>كيف ألعب؟</button></div>`) : s_login();
     const s_intro = () => scr('🚗 تصادم السيارات', 'هل تريد البدء؟', `<div class='intro-actions'><button class='intro-play' data-a='introPlay'>▶ PLAY</button><button class='intro-exit' data-a='introExit'>EXIT</button></div>`);
     const s_introName = m => { scr('أهلاً بك 👋', m || 'اكتب اسمك مرة وحدة وبنحفظه عندك', `<input id='nick' maxlength='14' placeholder='اسم اللاعب' style='letter-spacing:0;text-transform:none;font-size:22px'><div class='intro-actions'><button class='intro-play' data-a='gstart'>متابعة ▶</button></div>`, ''); const i = $('nick'); if (i) { i.focus(); i.onkeydown = e => { if (e.key === 'Enter') act('gstart') } } };
